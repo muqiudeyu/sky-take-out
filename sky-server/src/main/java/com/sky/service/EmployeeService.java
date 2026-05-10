@@ -18,4 +18,10 @@ public interface EmployeeService {
     void save(EmployeeDTO employeeDto);
 
     PageResult pageQuary(EmployeePageQueryDTO employeePageQueryDTO);
+
+    void startOrStop(Integer status, Long id);
+
+    Employee getById(Integer id);
+
+    void upDate(EmployeeDTO employeeDTO);
 }

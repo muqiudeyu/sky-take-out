@@ -109,4 +109,46 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     }
 
+    public void startOrStop(Integer status,Long ID){
+        Employee employee = Employee.builder()
+                .status(status)
+                .id(ID)
+                .build();
+
+        employeeMapper.update(employee);
+    }
+
+    public Employee getById(Integer id){
+        Employee employee = employeeMapper.getById(id);
+        employee.setPassword("****");
+        return employee;
+    }
+
+    public void upDate(EmployeeDTO employeeDTO){
+        // 1. 先查询数据库中原有的员工信息
+        Employee oldEmployee = employeeMapper.getById(employeeDTO.getId().intValue());
+
+        // 2. 直接使用老对象，只覆盖传入的新值
+        Employee employee = oldEmployee;  // 直接用老对象
+
+        // 3. 复制DTO中的非null属性到Employee（null的字段不会覆盖）
+        BeanUtils.copyProperties(employeeDTO, employee);
+
+        // 4. 设置修改时间和修改人（这两个总要更新）
+        employee.setUpdateTime(LocalDateTime.now());
+        employee.setUpdateUser(BaseContext.getCurrentId());
+        
+        employeeMapper.update(employee);
+    }
+
+    /**
+     * 如果新值为null或空字符串，则使用旧值
+     */
+    private String getValueOrDefault(String newValue, String oldValue) {
+        if (newValue == null || newValue.isEmpty()) {
+            return oldValue;
+        }
+        return newValue;
+    }
+
 }

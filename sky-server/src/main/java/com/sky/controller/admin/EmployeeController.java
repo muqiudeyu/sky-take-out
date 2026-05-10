@@ -13,12 +13,10 @@ import com.sky.utils.JwtUtil;
 import com.sky.vo.EmployeeLoginVO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.models.auth.In;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -86,11 +84,35 @@ public class EmployeeController {
         return Result.success();
     }
 
-    @PostMapping("/page")
+    @GetMapping("/page")
     @ApiOperation("分页查询后的数据")
     public Result<PageResult> page(EmployeePageQueryDTO employeePageQueryDTO){
         log.info("员工分页查询数据是，{}",employeePageQueryDTO);
         PageResult pageResult = employeeService.pageQuary(employeePageQueryDTO);
         return Result.success(pageResult);
+    }
+
+    @PostMapping("/status/{status}")
+    @ApiOperation("员工状态的修改")
+    public Result startOrStop(@PathVariable Integer status, Long ID){
+        log.info("修改员工{}的状态",ID);
+        employeeService.startOrStop(status,ID);
+        return Result.success();
+    }
+
+    @GetMapping("/{id}")
+    @ApiOperation("根据id查询员工信息")
+    public Result<Employee> getById(@PathVariable Integer id){
+        log.info("根据id为,{},查询员工",id);
+        Employee employee = employeeService.getById(id);
+        return Result.success(employee);
+    }
+
+    @PutMapping
+    @ApiOperation("编辑员工信息")
+    public Result upDate(@RequestBody EmployeeDTO employeeDTO){
+        log.info("修改员工信息");
+        employeeService.upDate(employeeDTO);
+        return Result.success();
     }
 }

@@ -24,4 +24,8 @@ public interface EmployeeMapper {
     void save(Employee employee);
 
     Page<Employee> PageQuary(EmployeePageQueryDTO employeePageQueryDTO);
+
+    void update(Employee employee);
+
+    Employee getById(Integer id);
 }
